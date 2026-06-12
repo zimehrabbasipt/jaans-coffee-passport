@@ -1,0 +1,278 @@
+:root {
+  --espresso:#172126; --coffee:#34454d; --clay:#4d7e8a; --cream:#f7faf8;
+  --paper:#f2f6f4; --sage:#a8b9b2; --ink:#182328; --muted:#6d7b7f; --line:#d7e0dd;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none!important; }
+html { scroll-behavior:smooth; }
+body { margin:0; overflow:hidden; color:var(--ink); background:var(--paper); font-family:"DM Sans",sans-serif; }
+body.passport-mode { overflow-y:auto; }
+button,select,textarea,input { font:inherit; }
+button { cursor:pointer; }
+.shell { width:min(1320px,calc(100% - 40px)); margin:auto; }
+.hero { position:relative; height:100vh; min-height:680px; color:var(--ink); background:#d9e1df; overflow:hidden; }
+.nav { position:absolute; z-index:3000; top:12px; right:20px; left:20px; display:flex; align-items:center; justify-content:space-between; width:auto; min-height:58px; padding:0 12px; border:1px solid rgba(24,35,40,.1); border-radius:12px; background:rgba(247,250,248,.94); box-shadow:0 8px 24px rgba(31,48,54,.1); backdrop-filter:blur(12px); pointer-events:auto; }
+.brand { display:flex; align-items:center; gap:10px; color:var(--ink); text-decoration:none; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+.brand span { display:grid; place-items:center; width:36px; height:36px; color:white; background:var(--clay); border-radius:50%; font:500 12px "DM Mono"; }
+.nav-links { display:flex; gap:8px; }
+.nav-links button { padding:8px 12px; color:var(--muted); background:rgba(255,255,255,.45); border:0; border-radius:99px; }
+.nav-links .saved-pill { color:var(--ink); border:1px solid rgba(24,35,40,.12); border-radius:99px; }
+.nav-links .view-link.active { color:white; background:var(--clay); }
+.saved-pill span { display:inline-grid; place-items:center; min-width:20px; height:20px; margin-left:4px; color:var(--espresso); background:var(--cream); border-radius:50%; font-size:10px; }
+.hero-grid { display:grid; grid-template-columns:.92fr 1.08fr; align-items:center; gap:54px; min-height:690px; padding:70px 0 90px; }
+.eyebrow { margin:0 0 14px; color:#e4b49e; font:500 11px "DM Mono"; letter-spacing:.16em; text-transform:uppercase; }
+.eyebrow.brown { color:var(--clay); }
+.eyebrow.cream { color:#e7cdb7; }
+h1,h2,h3,p { margin-top:0; }
+h1,h2,h3 { font-family:"Playfair Display",serif; }
+h1 { max-width:700px; margin-bottom:24px; font-size:clamp(60px,8vw,108px); line-height:.92; letter-spacing:-.055em; }
+h1 em { color:#e8b49b; }
+.hero-copy > p:not(.eyebrow) { max-width:560px; color:rgba(255,255,255,.65); font-size:17px; line-height:1.65; }
+.hero-actions { display:flex; align-items:center; gap:22px; margin-top:34px; }
+.primary { padding:14px 20px; color:var(--cream); background:var(--clay); border:0; border-radius:5px; font-weight:700; }
+.text-button { color:inherit; background:transparent; border:0; font-weight:700; }
+.text-button span { display:inline-block; margin-left:5px; }
+.passport-map-card { position:relative; display:grid; grid-template-columns:116px 1fr; gap:0; min-height:560px; color:var(--espresso); filter:drop-shadow(22px 28px 0 rgba(0,0,0,.15)); transform:rotate(1deg); }
+.passport-cover { display:flex; flex-direction:column; justify-content:space-between; padding:22px 14px; color:var(--cream); background:#8d302d; border-radius:10px 0 0 10px; writing-mode:vertical-rl; text-orientation:mixed; text-transform:uppercase; letter-spacing:.15em; font:500 10px "DM Mono"; }
+.passport-cover strong { font-size:9px; font-weight:500; opacity:.75; }
+.map-panel { position:relative; padding:28px; background:#eddbc0; border-left:1px solid rgba(45,28,23,.18); border-radius:0 10px 10px 0; overflow:hidden; }
+.map-panel:before { content:""; position:absolute; inset:12px; border:1px solid rgba(45,28,23,.18); border-radius:4px; pointer-events:none; }
+.map-heading { position:relative; z-index:2; display:flex; justify-content:space-between; color:var(--coffee); font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.13em; }
+.passport-map { position:relative; height:388px; margin:24px 0 16px; background:radial-gradient(circle at 18% 27%,rgba(39,102,165,.16),transparent 12%),radial-gradient(circle at 67% 42%,rgba(39,102,165,.14),transparent 10%),linear-gradient(145deg,#f7e8cb,#e8ceaa); border:1px solid rgba(45,28,23,.18); border-radius:5px; overflow:hidden; }
+.passport-map:before { content:""; position:absolute; inset:0; background-image:linear-gradient(rgba(45,28,23,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(45,28,23,.05) 1px,transparent 1px); background-size:48px 48px; }
+.passport-map:after { content:""; position:absolute; left:18%; top:24%; width:63%; height:48%; border:2px dashed rgba(45,28,23,.22); border-radius:48% 52% 46% 54%; transform:rotate(-11deg); }
+.map-line { position:absolute; z-index:1; height:2px; background:repeating-linear-gradient(90deg,rgba(91,52,39,.35) 0 10px,transparent 10px 18px); transform-origin:left center; }
+.line-one { left:17%; top:62%; width:58%; transform:rotate(-25deg); }
+.line-two { left:42%; top:38%; width:37%; transform:rotate(12deg); }
+.map-compass { position:absolute; right:18px; bottom:14px; z-index:2; display:grid; place-items:center; width:48px; height:48px; color:rgba(45,28,23,.55); border:1px solid rgba(45,28,23,.25); border-radius:50%; font:500 12px "DM Mono"; }
+.map-stamp { position:absolute; left:var(--x); top:var(--y); z-index:3; width:122px; min-height:94px; padding:12px 9px; color:var(--stamp); background:rgba(255,248,232,.86); border:3px solid var(--stamp); border-radius:5px; box-shadow:0 7px 0 rgba(45,28,23,.11); text-align:center; transform:translate(-50%,-50%) rotate(var(--turn)); text-transform:uppercase; }
+.map-stamp:before { content:""; position:absolute; inset:5px; border:1px dashed currentColor; pointer-events:none; }
+.map-stamp span,.map-stamp small { display:block; font:500 8px "DM Mono"; letter-spacing:.08em; }
+.map-stamp strong { display:block; margin:7px 0 5px; color:var(--espresso); font-family:"Playfair Display"; font-size:15px; line-height:1; text-transform:none; }
+.map-stamp.preview { opacity:.56; filter:grayscale(.25); }
+.passport-stats { position:relative; z-index:2; display:grid; grid-template-columns:repeat(3,1fr); margin-top:10px; padding-top:16px; border-top:1px solid rgba(45,28,23,.25); }
+.passport-stats div { display:grid; text-align:center; }
+.passport-stats strong { font:500 22px "DM Mono"; }
+.passport-stats span { margin-top:4px; font-size:9px; text-transform:uppercase; letter-spacing:.12em; }
+.section-title { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:30px; }
+.section-title.compact { display:block; margin-bottom:24px; }
+.section-title h2 { margin:0; font-size:clamp(38px,5vw,66px); line-height:1; letter-spacing:-.04em; }
+.section-title > p { max-width:450px; margin:0; color:rgba(255,255,255,.58); line-height:1.6; }
+.section { padding:78px 0 100px; }
+.discovery-search { display:grid; grid-template-columns:minmax(240px,1.5fr) repeat(3,minmax(120px,.55fr)) auto; gap:10px; margin-bottom:12px; padding:16px; background:#efe4d4; border:1px solid var(--line); border-radius:7px; }
+.discovery-search label { display:grid; gap:6px; color:var(--coffee); font:500 9px "DM Mono"; text-transform:uppercase; letter-spacing:.09em; }
+.location-search { position:relative; }
+.discovery-search input,.discovery-search select { min-width:0; padding:10px; color:var(--espresso); background:#fffaf0; border:1px solid var(--line); border-radius:4px; }
+.suggestions { position:absolute; z-index:2600; top:100%; right:0; left:0; display:none; max-height:280px; margin-top:6px; overflow:auto; background:white; border:1px solid var(--line); border-radius:8px; box-shadow:0 18px 35px rgba(31,48,54,.18); }
+.suggestions.show { display:block; }
+.suggestions button { display:grid; gap:3px; width:100%; padding:11px 12px; color:var(--espresso); background:transparent; border:0; border-bottom:1px solid #eadfce; text-align:left; }
+.suggestions button:hover { background:#eef5f3; }
+.suggestions strong { font-size:12px; text-transform:none; letter-spacing:0; }
+.suggestions span { color:var(--muted); font-size:10px; line-height:1.35; text-transform:none; letter-spacing:0; }
+.discovery-search .primary { align-self:end; white-space:nowrap; }
+.discovery-status { margin-bottom:22px; color:var(--muted); font-size:11px; line-height:1.5; }
+.city-select { display:flex; align-items:center; gap:10px; color:var(--muted); font-size:12px; }
+.city-select select { padding:9px 30px 9px 12px; color:var(--ink); background:transparent; border:1px solid var(--line); border-radius:99px; }
+.shop-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.shop-card { background:#fffdf8; border:1px solid var(--line); border-radius:8px; overflow:hidden; transition:180ms ease; }
+.shop-card:hover { transform:translateY(-5px); box-shadow:0 18px 35px rgba(69,43,32,.12); }
+.shop-art { position:relative; display:flex; align-items:end; min-height:205px; padding:18px; background:var(--art); overflow:hidden; }
+.shop-art:after { content:""; position:absolute; inset:0; background:linear-gradient(transparent 35%,rgba(35,20,15,.64)); }
+.shop-art:before { content:"☕"; position:absolute; right:20px; top:16px; color:rgba(255,255,255,.5); font-size:78px; transform:rotate(-12deg); }
+.shop-city { position:relative; z-index:1; color:white; font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.13em; }
+.save { position:absolute; z-index:2; right:12px; bottom:12px; display:grid; place-items:center; width:36px; height:36px; color:white; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.4); border-radius:50%; backdrop-filter:blur(5px); }
+.save.active { color:var(--clay); background:var(--cream); }
+.shop-body { padding:20px; }
+.shop-meta { display:flex; justify-content:space-between; gap:10px; color:var(--muted); font:10px "DM Mono"; text-transform:uppercase; }
+.shop-body h3 { margin:13px 0 7px; font-size:26px; line-height:1.1; }
+.shop-body p { min-height:44px; color:var(--muted); font-size:12px; line-height:1.55; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { padding:5px 7px; color:var(--coffee); background:#f0e5d6; border-radius:3px; font-size:9px; text-transform:uppercase; }
+.card-actions { display:flex; justify-content:space-between; align-items:center; margin-top:18px; padding-top:14px; border-top:1px solid #ece5db; }
+.match { color:var(--clay); font:500 10px "DM Mono"; }
+.details-button { color:var(--ink); background:transparent; border:0; font-weight:700; font-size:11px; }
+.memory-section { padding:92px 0; color:var(--cream); background:var(--espresso); }
+.passport-layout { display:grid; grid-template-columns:1.4fr .6fr; gap:28px; }
+.stamps { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.stamp-page,.empty-stamp { min-height:205px; padding:20px; text-align:left; }
+.empty-stamp { display:grid; place-items:center; border:1px dashed rgba(255,255,255,.25); color:rgba(255,255,255,.35); font-size:12px; text-align:center; }
+.stamp-page { position:relative; color:var(--espresso); background:#f3dfbf; border:0; border-radius:5px; box-shadow:8px 10px 0 rgba(0,0,0,.12); transform:rotate(var(--rotation)); overflow:hidden; }
+.stamp-page:before { content:""; position:absolute; right:18px; top:18px; width:92px; height:92px; border:4px solid var(--stamp); border-radius:50%; opacity:.88; }
+.stamp-page:after { content:"VISITED"; position:absolute; right:29px; top:52px; color:var(--stamp); font:500 12px "DM Mono"; letter-spacing:.12em; transform:rotate(-12deg); }
+.stamp-page span { color:var(--stamp); font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.12em; }
+.stamp-page strong { display:block; max-width:65%; margin:28px 0 8px; font-family:"Playfair Display"; font-size:30px; line-height:1; }
+.stamp-page small { display:block; color:var(--muted); font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.1em; }
+.stamp-page p { max-width:75%; margin:18px 0 0; color:var(--coffee); font-size:12px; line-height:1.45; }
+.empty-stamp { color:rgba(255,255,255,.35); font-size:12px; }
+.taste-card { padding:28px; color:var(--espresso); background:var(--cream); border-radius:8px; }
+.taste-card > span { font:500 9px "DM Mono"; text-transform:uppercase; letter-spacing:.13em; }
+.taste-card h3 { margin:22px 0 10px; font-size:34px; }
+.taste-card p { color:var(--muted); font-size:12px; line-height:1.6; }
+.taste-bars { display:grid; gap:12px; margin-top:24px; }
+.taste-bar label { display:flex; justify-content:space-between; margin-bottom:5px; color:var(--coffee); font:9px "DM Mono"; text-transform:uppercase; }
+.bar { height:5px; background:#deceba; }
+.bar span { display:block; height:100%; background:var(--clay); }
+.saved-list { display:grid; gap:10px; }
+.saved-row { display:grid; grid-template-columns:52px 1fr auto auto; align-items:center; gap:15px; padding:12px; background:#fffdf8; border:1px solid var(--line); border-radius:6px; }
+.saved-icon { display:grid; place-items:center; width:52px; height:52px; background:var(--art); border-radius:4px; font-size:22px; }
+.saved-row h3 { margin:0 0 4px; font-size:17px; }
+.saved-row p { margin:0; color:var(--muted); font-size:11px; }
+.saved-row button { padding:8px 10px; color:var(--coffee); background:transparent; border:1px solid var(--line); border-radius:4px; font-size:10px; font-weight:700; }
+.empty-saved { padding:40px; color:var(--muted); border:1px dashed var(--line); text-align:center; }
+dialog { width:min(560px,calc(100% - 30px)); padding:0; color:var(--ink); background:var(--paper); border:0; border-radius:10px; box-shadow:0 30px 80px rgba(0,0,0,.3); }
+dialog::backdrop { background:rgba(36,22,18,.72); backdrop-filter:blur(4px); }
+.dialog-close { position:absolute; z-index:2; right:14px; top:14px; display:grid; place-items:center; width:34px; height:34px; color:var(--ink); background:var(--cream); border:0; border-radius:50%; font-size:21px; }
+.dialog-hero { min-height:210px; padding:25px; color:white; background:var(--art); display:flex; align-items:end; }
+.dialog-body,#checkin-form { padding:28px; }
+.dialog-body h2,#checkin-form h2 { margin:0 0 12px; font-size:42px; }
+.dialog-body p { color:var(--muted); line-height:1.6; }
+.dialog-actions { display:flex; gap:8px; margin-top:24px; }
+.return-options { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:22px 0; }
+.return-option { padding:12px 8px; color:var(--coffee); background:transparent; border:1px solid var(--line); border-radius:5px; }
+.return-option.active { color:var(--cream); background:var(--coffee); border-color:var(--coffee); }
+.note-field { display:grid; gap:8px; margin-bottom:20px; color:var(--muted); font-size:11px; }
+textarea { min-height:90px; padding:12px; background:#fffdf8; border:1px solid var(--line); resize:vertical; }
+.toast { position:fixed; right:20px; bottom:20px; padding:12px 16px; color:var(--cream); background:var(--espresso); border-radius:5px; opacity:0; transform:translateY(8px); transition:180ms ease; pointer-events:none; font-size:12px; }
+.toast.show { opacity:1; transform:none; }
+.view-hidden { display:none!important; }
+.map-home { position:absolute; inset:0; width:100%; max-width:none; padding:0; }
+.home-search { position:absolute; z-index:2200; top:82px; left:50%; width:min(1260px,calc(100% - 40px)); padding:10px; transform:translateX(-50%); background:rgba(247,250,248,.96); border:1px solid rgba(24,35,40,.1); border-radius:12px; box-shadow:0 10px 28px rgba(31,48,54,.12); backdrop-filter:blur(12px); }
+.home-search > div { display:none; }
+.hero-search { position:relative; z-index:1000; display:grid; grid-template-columns:minmax(260px,1fr) 82px 160px 120px 130px 92px auto; gap:7px; width:100%; padding:0; background:transparent; border:0; }
+.hero-search input,.hero-search select { width:100%; min-width:0; padding:11px; color:var(--ink); background:white; border:1px solid var(--line); border-radius:7px; }
+.hero-search .primary { color:white; background:var(--clay); border-radius:7px; }
+.hero-search .primary:disabled { opacity:.65; cursor:wait; }
+.visited-toggle { display:flex; align-items:center; justify-content:center; gap:6px; min-height:45px; padding:0 10px; color:var(--muted); background:white; border:1px solid var(--line); border-radius:7px; font-size:12px; white-space:nowrap; }
+.visited-toggle input { width:auto; accent-color:var(--clay); }
+.search-loading { display:none; align-items:center; gap:8px; margin-top:9px; color:var(--muted); font-size:12px; }
+.search-loading.show { display:flex; }
+.search-loading span { width:15px; height:15px; border:2px solid var(--line); border-top-color:var(--clay); border-radius:50%; animation:spin .75s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.home-map-wrap { position:absolute; inset:0; overflow:hidden; }
+.home-map-wrap #real-map { height:100vh; min-height:680px; }
+.leaflet-tile-pane{filter:none}
+.map-fallback { position:absolute; inset:0; z-index:1; display:grid; place-items:center; color:var(--muted); background:#dfe7e4; font:500 12px "DM Mono"; text-transform:uppercase; letter-spacing:.12em; }
+.map-fallback[hidden] { display:none!important; }
+.map-results { position:absolute; z-index:2200; right:12px; bottom:12px; left:12px; display:flex; gap:10px; padding:10px; overflow-x:auto; background:rgba(242,246,244,.94); border:1px solid rgba(24,35,40,.1); border-radius:12px; box-shadow:0 8px 24px rgba(31,48,54,.12); backdrop-filter:blur(12px); scroll-snap-type:x mandatory; }
+.results-label { position:absolute; z-index:2200; left:20px; bottom:158px; display:flex; align-items:center; gap:10px; padding:9px 12px; color:var(--ink); background:rgba(247,250,248,.95); border:1px solid rgba(24,35,40,.1); border-radius:10px; box-shadow:0 8px 24px rgba(31,48,54,.1); }
+.results-label strong { font-family:"DM Sans"; font-size:15px; }
+.results-label span { color:var(--muted); font:500 10px "DM Mono"; text-transform:uppercase; }
+.map-result-card { flex:0 0 230px; min-height:130px; padding:16px; color:var(--ink); background:rgba(255,255,255,.94); border:2px solid transparent; border-radius:10px; box-shadow:0 8px 22px rgba(31,48,54,.12); text-align:left; scroll-snap-align:start; }
+.map-result-card.active { border-color:var(--clay); transform:translateY(-3px); }
+.map-result-card span,.map-result-card small,.map-result-card i { display:block; font:500 9px "DM Mono"; text-transform:uppercase; letter-spacing:.08em; }
+.map-result-card strong { display:block; margin:13px 0 8px; font-family:"Playfair Display"; font-size:20px; line-height:1.05; }
+.map-result-card small { color:var(--muted); line-height:1.45; }
+.map-result-card i { margin-top:13px; color:var(--clay); font-style:normal; }
+.map-load-more { flex:0 0 180px; min-height:130px; padding:18px; color:var(--ink); background:rgba(255,255,255,.72); border:1px dashed var(--sage); border-radius:10px; }
+.map-load-more strong,.map-load-more span { display:block; }
+.map-load-more span { margin-top:7px; color:var(--muted); font:500 9px "DM Mono"; text-transform:uppercase; }
+.map-only-view { display:none; }
+.passport-mode .hero { position:fixed; z-index:3000; top:0; right:0; left:0; height:70px; min-height:70px; overflow:visible; background:transparent; }
+.passport-mode .map-home { display:none; }
+.passport-mode .nav { position:fixed; background:rgba(247,250,248,.98); }
+.passport-mode #passport-view { min-height:100vh; padding-top:70px; background:var(--paper); }
+.compact-discover { padding-top:70px; }
+.filters-only { grid-template-columns:repeat(4,minmax(120px,1fr)) auto; }
+.load-more { grid-column:1/-1; padding:16px; color:var(--coffee); background:transparent; border:1px dashed var(--line); border-radius:5px; font-weight:700; }
+.load-more span { display:block; margin-top:4px; color:var(--muted); font:500 9px "DM Mono"; text-transform:uppercase; }
+.passport-page-view { min-height:calc(100vh - 70px); padding:48px 0 70px; }
+.rating-field { display:grid; gap:8px; margin-bottom:18px; color:var(--muted); font-size:11px; }
+.rating-options { display:flex; gap:4px; }
+.rating-options button { padding:4px; color:#c7b7a1; background:transparent; border:0; font-size:25px; }
+.rating-options button.active,.passport-rating { color:#d1862c; }
+.maps-link { display:flex; align-items:center; padding:10px 0; color:var(--clay); font-size:11px; font-weight:700; text-decoration:none; }
+.travel-desk { display:grid; grid-template-columns:minmax(390px,.78fr) minmax(0,1.22fr); gap:24px; min-height:760px; padding:36px 0 54px; }
+.passport-book { position:relative; align-self:stretch; padding:26px 24px 76px 34px; color:var(--espresso); background:#7d2827; border:8px solid #5d1d1d; border-radius:14px 5px 5px 14px; box-shadow:12px 18px 0 rgba(0,0,0,.17),inset 8px 0 0 rgba(255,255,255,.08); }
+.book-spine { position:absolute; inset:0 auto 0 19px; width:2px; background:rgba(245,234,215,.24); box-shadow:4px 0 0 rgba(0,0,0,.18); }
+.passport-page { position:relative; height:100%; min-height:645px; padding:30px; background:linear-gradient(135deg,#fbefd9,#ead4ad); border-radius:4px 12px 12px 4px; box-shadow:inset 0 0 0 1px rgba(45,28,23,.14),inset 14px 0 24px rgba(91,52,39,.09); overflow:hidden; }
+.passport-page:before { content:""; position:absolute; inset:13px; border:1px solid rgba(91,52,39,.18); pointer-events:none; }
+.passport-page:after { content:"☕"; position:absolute; right:-28px; bottom:-50px; color:rgba(91,52,39,.07); font-size:190px; transform:rotate(-18deg); }
+.page-controls { position:absolute; right:24px; bottom:20px; left:34px; display:flex; justify-content:space-between; align-items:center; color:var(--cream); font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.1em; }
+.page-controls button { display:grid; place-items:center; width:34px; height:30px; color:var(--cream); background:transparent; border:1px solid rgba(255,255,255,.28); border-radius:3px; }
+.page-controls button:disabled { opacity:.25; cursor:default; }
+.passport-page-head { position:relative; z-index:1; display:flex; justify-content:space-between; padding-bottom:12px; border-bottom:1px solid rgba(91,52,39,.22); color:var(--coffee); font:500 9px "DM Mono"; text-transform:uppercase; letter-spacing:.12em; }
+.profile-page,.visit-passport-page { position:relative; z-index:1; height:100%; }
+.profile-photo { display:grid; place-items:center; width:150px; height:180px; margin:42px auto 28px; color:var(--cream); background:linear-gradient(145deg,#a94843,#6d2727); border:8px solid #fff7e7; box-shadow:0 0 0 1px rgba(91,52,39,.25); font-family:"Playfair Display"; font-size:48px; }
+.profile-fields { display:grid; gap:14px; }
+.profile-fields label { display:grid; grid-template-columns:110px 1fr; align-items:center; gap:10px; color:var(--coffee); font:500 9px "DM Mono"; text-transform:uppercase; letter-spacing:.1em; }
+.profile-fields input { min-width:0; padding:8px 4px; color:var(--espresso); background:transparent; border:0; border-bottom:1px solid rgba(91,52,39,.3); font-family:"DM Sans"; text-transform:none; }
+.profile-meta { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:26px; }
+.profile-meta span { display:flex; justify-content:space-between; padding:10px; color:var(--coffee); border:1px solid rgba(91,52,39,.2); font:500 9px "DM Mono"; text-transform:uppercase; }
+.passport-save { width:100%; margin-top:16px; padding:11px; color:var(--cream); background:var(--coffee); border:0; border-radius:3px; font-size:11px; font-weight:700; }
+.visit-passport-page { width:100%; color:var(--espresso); background:transparent; border:0; text-align:left; }
+.visit-passport-page h2 { max-width:80%; margin:120px 0 14px; font-size:48px; line-height:.95; }
+.passport-visit-stamp { position:absolute; right:10px; top:62px; display:grid; place-items:center; width:150px; height:150px; padding:22px; color:var(--stamp); border:5px double var(--stamp); border-radius:50%; text-align:center; transform:rotate(-13deg); text-transform:uppercase; }
+.passport-visit-stamp span { font:500 10px "DM Mono"; letter-spacing:.12em; }
+.passport-visit-stamp strong { font:700 16px "Playfair Display"; }
+.passport-note { margin-top:32px; padding:18px 0; color:var(--coffee); border-top:1px solid rgba(91,52,39,.22); border-bottom:1px solid rgba(91,52,39,.22); font-family:"Playfair Display"; font-size:19px; font-style:italic; line-height:1.5; }
+.visit-passport-page > small { display:block; margin-top:26px; color:var(--muted); font:500 9px "DM Mono"; text-transform:uppercase; }
+.live-map-panel { display:grid; grid-template-rows:auto 1fr auto; min-width:0; overflow:hidden; background:#efe5d6; border:1px solid rgba(255,255,255,.15); border-radius:7px; box-shadow:12px 18px 0 rgba(0,0,0,.13); }
+.map-toolbar { display:flex; justify-content:space-between; align-items:end; gap:20px; padding:25px 28px; color:var(--espresso); background:#ead6b7; }
+.map-toolbar .eyebrow { color:var(--clay); }
+.map-toolbar h1 { max-width:580px; margin:0; font-size:clamp(32px,4vw,58px); line-height:.92; }
+.map-toolbar h1 em { color:var(--clay); }
+.map-toolbar .hero-actions { flex-shrink:0; margin:0; }
+#real-map { min-height:560px; background:#d9d1c4; }
+.map-footer { display:flex; justify-content:space-between; align-items:center; padding:13px 20px; color:var(--coffee); background:#ead6b7; font:500 10px "DM Mono"; text-transform:uppercase; letter-spacing:.1em; }
+.map-footer .text-button { color:var(--coffee); }
+.coffee-map-pin { background:transparent; border:0; }
+.coffee-map-pin span { position:relative; display:grid; place-items:center; width:42px; height:42px; color:white; background:var(--pin); border:4px solid white; border-radius:50% 50% 50% 4px; box-shadow:0 4px 10px rgba(45,28,23,.35); font-size:17px; transform:rotate(-45deg); }
+.coffee-map-pin span:after { content:"☕"; transform:rotate(45deg); }
+.coffee-map-pin span { font-size:0; }
+.coffee-map-pin.unvisited { opacity:.55; filter:grayscale(.35); }
+.coffee-map-pin.visited { z-index:600!important; }
+.leaflet-popup-content-wrapper,.leaflet-popup-tip { color:var(--espresso); background:var(--cream); }
+.leaflet-popup-content { font-family:"DM Sans"; }
+.leaflet-control-attribution { font-size:8px; }
+@media(max-width:1100px){.travel-desk{grid-template-columns:1fr}.passport-book{max-width:680px;margin:auto}.live-map-panel{min-height:720px}.discovery-search{grid-template-columns:repeat(2,1fr)}.shop-grid{grid-template-columns:repeat(2,1fr)}.passport-layout{grid-template-columns:1fr}}
+@media(max-width:650px){.shell{width:calc(100% - 24px)}.nav{top:7px;right:7px;left:7px;min-height:54px}.brand{font-size:12px}.brand span{width:30px;height:30px}.nav-links button.saved-pill{display:none}.nav-links{gap:0}.home-search{top:68px;width:calc(100% - 14px);padding:8px}.hero-search{grid-template-columns:1fr 70px}.hero-search .location-search{grid-column:1/-1}.hero-search .visited-toggle,.hero-search .primary{grid-column:1/-1}.home-map-wrap #real-map{min-height:100vh}.results-label{right:8px;bottom:158px;left:8px}.results-label strong{font-size:12px}.map-results{right:6px;bottom:6px;left:6px;padding:7px}.map-result-card{flex-basis:205px}.filters-only,.discovery-search{grid-template-columns:1fr}.travel-desk{padding-top:20px}.passport-book{padding:16px 13px 65px 20px;border-width:5px}.passport-page{min-height:600px;padding:20px}.profile-photo{width:120px;height:145px;margin-top:34px}.profile-fields label{grid-template-columns:85px 1fr}.visit-passport-page h2{font-size:38px}.passport-visit-stamp{width:115px;height:115px}.map-toolbar{display:block}.map-toolbar .hero-actions{margin-top:20px}.map-toolbar h1{font-size:42px}#real-map{min-height:520px}.shop-grid,.stamps{grid-template-columns:1fr}.section-title{display:block}.city-select{margin-top:18px}.saved-row{grid-template-columns:45px 1fr auto}.saved-row .remove{display:none}.return-options{grid-template-columns:repeat(2,1fr)}}
+
+/* Editorial map theme */
+:root{--espresso:#111413;--coffee:#333a37;--clay:#a54432;--cream:#f4efdf;--paper:#e8e2d3;--sage:#497e70;--ink:#111413;--muted:#69706b;--line:#c9c3b4}
+.nav{border:1px solid rgba(17,20,19,.14);border-radius:4px;background:rgba(244,239,223,.94);box-shadow:5px 5px 0 rgba(17,20,19,.13)}
+.brand span{color:var(--cream);background:var(--ink);border-radius:2px}
+.nav-links button{color:var(--ink);background:transparent;border-radius:2px;font:600 10px "DM Mono";text-transform:uppercase;letter-spacing:.05em}
+.nav-links .view-link.active{color:var(--cream);background:var(--ink)}
+.planned-pill span,.saved-pill span{color:var(--cream);background:var(--sage)}
+.home-search{background:rgba(244,239,223,.96);border:1px solid rgba(17,20,19,.16);border-radius:4px;box-shadow:5px 5px 0 rgba(17,20,19,.13)}
+.hero-search input,.hero-search select,.visited-toggle{background:#f9f5e9;border-color:var(--line);border-radius:2px}
+.hero-search .primary{color:var(--cream);background:var(--ink);border-radius:2px;text-transform:uppercase;letter-spacing:.05em}
+.results-label{bottom:202px;padding:7px 10px;color:var(--cream);background:rgba(17,20,19,.88);border-radius:2px;box-shadow:3px 3px 0 rgba(165,68,50,.3)}
+.results-label strong{font-size:12px;letter-spacing:.01em}
+.map-results{gap:8px;background:rgba(244,239,223,.95);border-color:rgba(17,20,19,.18);border-radius:3px;box-shadow:5px 5px 0 rgba(17,20,19,.15)}
+.map-result-card{flex-basis:245px;min-height:145px;padding:0;background:#f9f5e9;border:1px solid var(--line);border-radius:2px;box-shadow:none}
+.map-result-card.active{border-color:var(--clay);box-shadow:inset 0 0 0 2px var(--clay);transform:none}
+.result-main{display:block;width:100%;min-height:102px;padding:14px;color:inherit;background:transparent;border:0;text-align:left}
+.result-actions{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.result-actions button{padding:9px;color:var(--ink);background:transparent;border:0;font:600 9px "DM Mono";text-transform:uppercase;letter-spacing:.04em}
+.result-actions button+button{border-left:1px solid var(--line)}
+.result-actions button.active{color:var(--cream);background:var(--sage)}
+.memory-section{color:var(--ink);background:var(--paper)}
+.stamp-page{background:#f4efdf;border:1px solid var(--line);border-radius:2px;box-shadow:5px 6px 0 rgba(17,20,19,.12)}
+.taste-card{border:1px solid var(--line);border-radius:2px}
+.passport-subhead{margin-bottom:14px;padding-bottom:8px;border-bottom:1px solid var(--line);font:600 10px "DM Mono";text-transform:uppercase;letter-spacing:.1em}
+.planned-subhead{margin-top:40px}
+.planned-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.planned-row{display:grid;gap:6px;padding:14px;color:var(--ink);background:#f4efdf;border:1px solid var(--line);text-align:left}
+.planned-row span,.planned-row small{font:500 9px "DM Mono";text-transform:uppercase;letter-spacing:.06em}
+.planned-row span{color:var(--clay)}
+.planned-row strong{font-family:"Playfair Display";font-size:21px}
+.planned-row small{color:var(--muted)}
+.planned-row p{margin:4px 0 0;color:var(--coffee);font-size:11px;line-height:1.45}
+.empty-planned{padding:24px;color:var(--muted);border:1px dashed var(--line)}
+.passport-tools{display:flex;align-items:end;gap:10px}
+.passport-tools label{display:grid;gap:6px;color:var(--muted);font:600 9px "DM Mono";text-transform:uppercase;letter-spacing:.08em}
+.passport-tools select{padding:10px;color:var(--ink);background:#f4efdf;border:1px solid var(--line);border-radius:2px}
+.stamp-main{display:block;width:100%;color:inherit;background:transparent;border:0;text-align:left}
+.stamp-actions{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:16px}
+.self-rating{display:flex;gap:1px}
+.self-rating button{padding:1px;color:#c7a775;background:transparent;border:0;font-size:20px}
+.self-rating button.active{color:#d1862c}
+.remove-passport{padding:7px 9px;color:var(--clay);background:transparent;border:1px solid rgba(165,68,50,.35);font:600 9px "DM Mono";text-transform:uppercase}
+.planned-row{padding:0}
+.planned-row>button:first-child{display:grid;gap:6px;width:100%;padding:14px;color:inherit;background:transparent;border:0;text-align:left}
+#passport-entry-form{display:grid;gap:16px;padding:30px}
+#passport-entry-form h2{margin:0;font-size:38px}
+#passport-entry-form label{display:grid;gap:7px;color:var(--muted);font:600 9px "DM Mono";text-transform:uppercase;letter-spacing:.08em}
+#passport-entry-form select,#passport-entry-form textarea{padding:11px;color:var(--ink);background:#f9f5e9;border:1px solid var(--line);border-radius:2px}
+@media(max-width:650px){.results-label{right:8px;bottom:202px;left:8px}}

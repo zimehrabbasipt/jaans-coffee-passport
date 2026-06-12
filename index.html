@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jaan's personal coffee discovery passport." />
+    <title>Jaan's Coffee Passport</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css?v=1" />
+    <link rel="stylesheet" href="styles.css?v=18" />
+  </head>
+  <body>
+    <header class="hero">
+      <nav class="shell nav">
+        <a class="brand" href="#"><span>JC</span>Jaan's Coffee Passport</a>
+        <div class="nav-links">
+          <button class="view-link active" data-view-link="home">Explore</button>
+          <button class="view-link passport-link" data-view-link="passport">My Passport</button>
+        </div>
+      </nav>
+
+      <div class="shell map-home">
+        <div class="home-search">
+          <div>
+            <p class="eyebrow">Coffee near you</p>
+            <h1>Find your next <em>favorite.</em></h1>
+          </div>
+          <form class="hero-search" id="hero-discovery-form">
+            <label class="location-search"><input id="hero-location-query" placeholder="Search an address or neighborhood" value="Washington, DC" autocomplete="off" /><div class="suggestions" id="hero-location-suggestions"></div></label>
+            <select id="hero-distance-filter"><option value="1">1 mi</option><option value="3" selected>3 mi</option><option value="5">5 mi</option><option value="10">10 mi</option><option value="25">25 mi</option></select>
+            <select id="hero-mood-filter"></select>
+            <select id="rating-filter"><option value="0">Any rating</option><option value="4">4.0+</option><option value="4.5">4.5+</option></select>
+            <select id="sort-filter"><option value="distance">Nearest</option><option value="newest">Newest</option><option value="rating">Highest rated</option><option value="match">Best match</option></select>
+            <label class="visited-toggle"><input id="show-visited" type="checkbox" /> Visited</label>
+            <button class="primary" type="submit">Search</button>
+          </form>
+          <div class="search-loading" id="search-loading"><span></span> Finding coffee shops…</div>
+        </div>
+        <div class="home-map-wrap"><div id="real-map"></div><div class="map-fallback" id="map-fallback">Loading map…</div></div>
+        <div class="results-label"><strong id="results-title">Coffee shops near Washington, DC</strong><span id="results-count"></span></div>
+        <div class="map-results" id="map-results"></div>
+      </div>
+    </header>
+
+    <main id="home-view" class="map-only-view"><div id="shop-grid" hidden></div><div id="saved-list" hidden></div><div id="discovery-status" hidden></div></main>
+
+    <main id="passport-view" class="view-hidden">
+      <section class="memory-section passport-page-view" id="passport">
+        <div class="shell">
+          <div class="section-title light">
+            <div>
+              <p class="eyebrow cream">Your passport</p>
+              <h2>Every place in your passport.</h2>
+            </div>
+            <div class="passport-tools">
+              <label>Sort places
+                <select id="passport-sort">
+                  <option value="newest">Newest</option>
+                  <option value="oldest">Oldest</option>
+                  <option value="rating">Highest rated</option>
+                  <option value="name">Name</option>
+                </select>
+              </label>
+              <button class="primary" data-view-link="home">Back to map</button>
+            </div>
+          </div>
+          <div class="passport-layout">
+            <div>
+              <div class="passport-subhead"><span>Passport stamps</span></div>
+              <div class="stamps" id="stamps"></div>
+            </div>
+            <div class="taste-card">
+              <span>Your taste profile</span>
+              <h3 id="taste-title">Still brewing</h3>
+              <p id="taste-copy">Check in somewhere and tell us what you would return for.</p>
+              <div class="taste-bars" id="taste-bars"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="shop-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <div id="dialog-content"></div>
+    </dialog>
+
+    <dialog id="checkin-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <form id="checkin-form">
+        <p class="eyebrow brown">Add a passport stamp</p>
+        <h2 id="checkin-title">How was it?</h2>
+        <p>What would you come back for?</p>
+        <div class="return-options" id="return-options"></div>
+        <label class="rating-field">Your rating
+          <div class="rating-options" id="rating-options"></div>
+        </label>
+        <label class="note-field">A small note, if you want
+          <textarea id="visit-note" placeholder="The cardamom latte, the sunny window seat..."></textarea>
+        </label>
+        <button class="primary" type="submit">Stamp my passport</button>
+      </form>
+    </dialog>
+
+    <dialog id="passport-entry-dialog">
+      <button class="dialog-close" aria-label="Close">×</button>
+      <form id="passport-entry-form">
+        <p class="eyebrow brown">Add to passport</p>
+        <h2 id="passport-entry-title">Plan the visit</h2>
+        <label>Mood
+          <select id="entry-mood"></select>
+        </label>
+        <label>Occasion
+          <select id="entry-occasion">
+            <option>Coffee date</option><option>Solo morning</option><option>Work session</option><option>Catch up</option><option>Weekend adventure</option><option>Just because</option>
+          </select>
+        </label>
+        <label>Rating
+          <div class="rating-options" id="entry-rating-options"></div>
+        </label>
+        <label>A note
+          <textarea id="entry-note" placeholder="What made this place catch your eye?"></textarea>
+        </label>
+        <button class="primary" type="submit">Add passport entry</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast"></div>
+    <script src="vendor/leaflet/leaflet.js?v=1"></script>
+    <script src="app.js?v=22"></script>
+  </body>
+</html>
